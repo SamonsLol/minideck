@@ -291,7 +291,7 @@ const PANEL_EN = {
   'Ajustes': 'Settings', 'Activado': 'Enabled', 'Desinstalar': 'Uninstall', 'Necesita:': 'Requires:',
   'Uno por línea.': 'One per line.', 'Mostrar / ocultar': 'Show / hide', 'Ver código': 'View code',
   'Instalado ✓': 'Installed ✓', 'El catálogo está vacío.': 'The catalog is empty.',
-  'Solo para: ': 'Only for: ', 'de ': 'by ', 'Error: ': 'Error: ', 'Guardando…': 'Saving…',
+  'Solo para:': 'Only for:', 'de': 'by', 'Error:': 'Error:', 'Guardando…': 'Saving…',
   'Guardado': 'Saved', 'Falta el id': 'An id is required', 'Vacío': 'Empty',
 };
 const PT = (text) => window.MiniDeckI18n.lang === 'en' ? (PANEL_EN[text] ?? text) : text;
@@ -571,7 +571,7 @@ async function guardar() {
     st.className = 'ok';
     widgets[id] = body;
     pintarLista(id);
-  } catch (e) { st.textContent = 'Error: ' + e.message; st.className = 'err'; }
+  } catch (e) { st.textContent = PT('Error:') + ' ' + e.message; st.className = 'err'; }
 }
 async function borrar() {
   const id = $('wid').value.trim();
@@ -595,7 +595,7 @@ async function pipInstall() {
     out.textContent = res.output + (res.ok
       ? '\n\n✓ Instalado. Reinicia el servidor para que los plugins lo usen.'
       : '\n\n✗ Falló la instalación.');
-  } catch (e) { out.textContent = 'Error: ' + e.message; }
+  } catch (e) { out.textContent = PT('Error:') + ' ' + e.message; }
 }
 
 /* ================= 🧩 PLUGINS =================
@@ -698,7 +698,7 @@ function tarjetaPlugin(p) {
   chk.onchange = async () => {
     const r = await plgApi(`/api/plugins/${encodeURIComponent(p.id)}/enabled`, 'POST',
                            { enabled: chk.checked });
-    st.textContent = r.ok ? r.data.message : ('Error: ' + (r.data.error || r.status));
+    st.textContent = r.ok ? r.data.message : (PT('Error:') + ' ' + (r.data.error || r.status));
     if (!r.ok) chk.checked = !chk.checked;
   };
   lab.append(chk, document.createTextNode('Activado'));
@@ -733,7 +733,7 @@ function filaRequisitos(reqs) {
             : '\n\n✗ Falló la instalación.');
           b.textContent = (r.ok ? '✓ ' : '✗ ') + pkg;
         } catch (e) {
-          out.textContent = 'Error: ' + e.message;
+          out.textContent = PT('Error:') + ' ' + e.message;
           b.textContent = pkg;
         }
         b.disabled = false;
@@ -857,14 +857,14 @@ async function guardarAjustes(p, form, st) {
     st.textContent = '✓ ' + (r.data.message || 'Guardado');
   } catch (e) {
     st.className = 'plg-msg err';
-    st.textContent = 'Error: ' + e.message;
+    st.textContent = PT('Error:') + ' ' + e.message;
   }
 }
 
 async function desinstalar(p) {
   if (!confirm(`¿Desinstalar «${p.name || p.id}»? Se borrará su carpeta de este equipo.`)) return;
   const r = await plgApi('/api/plugins/' + encodeURIComponent(p.id), 'DELETE');
-  plgMsg(r.ok ? r.data.message : ('Error: ' + (r.data.error || r.status)), r.ok);
+  plgMsg(r.ok ? r.data.message : (PT('Error:') + ' ' + (r.data.error || r.status)), r.ok);
   await cargarPlugins();
 }
 
@@ -933,10 +933,10 @@ function pintarCatalogo() {
     card.dataset.catalog = c.id;
     const title = el('div', 'plg-title');
     title.append(el('b', '', c.name));
-    if (c.author) title.append(el('small', '', 'de ' + c.author));
+    if (c.author) title.append(el('small', '', PT('de') + ' ' + c.author));
     card.append(title);
     if (c.description) card.append(el('div', 'plg-desc', c.description));
-    if (c.platforms.length) card.append(el('div', 'plg-sub', 'Solo para: ' + c.platforms.join(', ')));
+    if (c.platforms.length) card.append(el('div', 'plg-sub', PT('Solo para:') + ' ' + c.platforms.join(', ')));
     const row = el('div', 'plg-row');
     if (instalados.has(c.id)) {
       const b = el('button', 'btn mini', 'Instalado ✓');

@@ -457,10 +457,9 @@
     },
   };
 
-  // De voorbeelddecks die MiniDeck meelevert, dateren van vóór de i18n-laag
-  // en bewaren hun Spaanse labels in deck.json. Vertaal alleen die bekende
-  // standaardteksten tijdens het weergeven; de opgeslagen deckinhoud en
-  // eigen namen van de gebruiker blijven altijd onaangeraakt.
+  // Built-in decks predate the i18n layer and store their Spanish labels in
+  // deck.json. Translate only these known defaults while rendering; saved deck
+  // content and user-defined names always remain unchanged.
   const BUILTIN_DECK_LABELS = {
     en: {
       "Principal": "Home", "Multimedia": "Media", "Silenciar": "Mute",
@@ -482,8 +481,8 @@
 
   const KEY = "minideck-lang";
   function detect() {
-    // De menubalkapp opent de deck met ?lang=en of ?lang=es. Die expliciete
-    // keuze mag een oude browservoorkeur vervangen en wordt daarna bewaard.
+    // The menu-bar app opens the deck with ?lang=en or ?lang=es. This explicit
+    // choice overrides a previous browser preference and is then persisted.
     try {
       const requested = new URLSearchParams(location.search).get("lang");
       if (requested && STRINGS[requested]) {
