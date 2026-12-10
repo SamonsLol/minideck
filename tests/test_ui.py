@@ -242,7 +242,9 @@ def test_control_panel_uses_the_active_language(browser, server):
     assert page.locator("#mCode").inner_text() == "Code"
     assert page.locator("#plgInstallBtn").inner_text() == "Install"
     page.evaluate("""() => {
-      plg.catalogo = [{ id: 'review-test', name: 'Review test', author: 'Ada', platforms: ['macOS'] }];
+      plg.catalogo = [{
+        id: 'review-test', name: 'Review test', author: 'Ada', platforms: ['macOS'],
+      }];
       plg.plugins = [];
       plg.canInstall = false;
       pintarCatalogo();
